@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlueDesk | Mini CRM</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">B</div><p class="eyebrow">CLIENT RELATIONSHIP MANAGEMENT</p>
+      <h1>Welcome back</h1><p class="muted">Sign in to manage your client leads.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@example.com"></label>
+        <label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+        <button class="primary full">Sign in</button><p id="loginError" class="error"></p>
+      </form>
+      <p class="tiny">First run? Use the admin credentials configured in your .env file.</p>
+    </div>
+  </section>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">B</span><span>BlueDesk<small>MINI CRM</small></span></div>
+      <nav><button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button><button class="nav-link" data-page="leads">♧ <span>All leads</span></button></nav>
+      <div class="side-bottom"><div class="avatar">AD</div><div class="admin-label"><b id="adminName">Admin</b><small>Administrator</small></div><button id="logoutBtn" class="icon-btn" title="Log out">↗</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">WORKSPACE</p><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><button id="themeBtn" class="secondary">◐ Theme</button><button id="addLeadTop" class="primary">＋ Add lead</button></div></header>
+      <section id="dashboardPage">
+        <div class="welcome"><div><p class="eyebrow light">OVERVIEW</p><h2>Good work starts with good relationships.</h2><p>Keep every opportunity moving forward.</p></div><div class="welcome-icon">✦</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total leads</span><strong id="statTotal">0</strong><small>All enquiries</small></article>
+          <article class="stat-card"><span>New</span><strong id="statNew">0</strong><small>Awaiting contact</small></article>
+          <article class="stat-card"><span>Contacted</span><strong id="statContacted">0</strong><small>Initial outreach done</small></article>
+          <article class="stat-card"><span>Qualified</span><strong id="statQualified">0</strong><small>Potential customers</small></article>
+          <article class="stat-card"><span>Converted</span><strong id="statConverted">0</strong><small>Won opportunities</small></article>
+          <article class="stat-card"><span>Follow-ups</span><strong id="statFollowups">0</strong><small>Pending actions</small></article>
+        </div>
+        <section class="panel"><div class="panel-head"><div><h3>Recent leads</h3><p class="muted">The latest enquiries added to your workspace.</p></div><button class="text-btn" id="viewAllBtn">View all →</button></div><div id="recentList" class="recent-list"></div></section>
+      </section>
+      <section id="leadsPage" class="hidden">
+        <div class="toolbar"><input id="searchInput" placeholder="Search name, company, email..."><select id="statusFilter"><option>All</option><option>New</option><option>Contacted</option><option>Qualified</option><option>Converted</option><option>Lost</option></select><select id="priorityFilter"><option>All</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+        <section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>CLIENT</th><th>SERVICE</th><th>STATUS</th><th>PRIORITY</th><th>ADDED</th><th>ACTIONS</th></tr></thead><tbody id="leadRows"></tbody></table></div><div id="emptyState" class="empty hidden">No leads found. Add your first lead to get started.</div></section>
+      </section>
+    </main>
+  </div>
+
+  <div id="leadModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><p class="eyebrow">LEAD DETAILS</p><h2 id="modalTitle">Add new lead</h2></div><button class="icon-btn" data-close="leadModal">✕</button></div>
+    <form id="leadForm" class="form-grid">
+      <input type="hidden" id="leadId">
+      <label>Client name *<input id="leadName" required placeholder="e.g. Alex Morgan"></label><label>Company<input id="leadCompany" placeholder="Company name"></label>
+      <label>Email address *<input id="leadEmail" type="email" required placeholder="alex@company.com"></label><label>Phone<input id="leadPhone" placeholder="+91 98765 43210"></label>
+      <label>Service interested in<input id="leadService" placeholder="Website development"></label><label>Lead source<select id="leadSource"><option>Website</option><option>Referral</option><option>Social media</option><option>LinkedIn</option><option>Other</option></select></label>
+      <label>Status<select id="leadStatus"><option>New</option><option>Contacted</option><option>Qualified</option><option>Converted</option><option>Lost</option></select></label><label>Priority<select id="leadPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+      <div class="form-actions"><button type="button" class="secondary" data-close="leadModal">Cancel</button><button class="primary">Save lead</button></div>
+    </form>
+  </div></div>
+
+  <div id="detailModal" class="modal hidden"><div class="modal-card detail-card"><div class="modal-head"><div><p class="eyebrow">CLIENT WORKSPACE</p><h2 id="detailName">Lead details</h2></div><button class="icon-btn" data-close="detailModal">✕</button></div><div id="detailContent"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
