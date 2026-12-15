@@ -1,117 +1,189 @@
-# BlueDesk Mini CRM
+# 💼 BlueDesk Mini CRM - Client Lead Management System
 
-A full-stack client lead management system built with HTML, CSS, vanilla JavaScript, Node.js, Express and MongoDB Atlas.
+A professional full-stack Client Lead Management System designed to manage, organize, and track customer leads through a centralized CRM dashboard.
 
-## Features
+## 🏠 About the Project
 
-- Admin login with bcrypt password hashing and JWT authentication
-- Dashboard statistics and recent leads
-- Create, read, update and delete leads
-- Search by client, company, email, phone or service
-- Filter by lead status and priority
-- Lead status: New, Contacted, Qualified, Converted, Lost
-- Priority: Low, Medium, High
-- Notes and follow-up tasks for each lead
-- Public website contact endpoint that creates a CRM lead
-- Responsive layout and light/dark theme
+BlueDesk Mini CRM is a web-based client lead management application developed as part of the **SRI FUTUREIN Internship - Task 2: Client Lead Management System (Mini CRM)**.
 
-## Requirements
+The application helps businesses manage potential customers, maintain client information, track lead progress, and organize follow-ups through a centralized admin interface.
 
-- Node.js 18 or newer
-- npm
-- MongoDB Atlas account or a reachable MongoDB instance
+It aims to simplify business workflows, improve customer relationship management, and reduce manual lead tracking.
 
-## Setup
+## 🚀 Project Repository
 
-1. Extract the ZIP and open the `BlueDesk_Mini_CRM` folder in VS Code.
-2. Open a terminal in the project folder.
-3. Install dependencies:
+**GitHub:** https://github.com/SRINITHITS06/FUTURE_FS_02
 
-   ```bash
-   npm install
-   ```
+**Local Application:** http://localhost:5000
 
-4. Copy `.env.example` to `.env`.
+## ✨ Key Features
 
-   Windows Command Prompt:
+- 🔐 Secure Admin Login
+- 📊 CRM Dashboard
+- 👥 Client Lead Management
+- ➕ Add New Leads
+- ✏️ Edit Existing Lead Details
+- 🗑️ Delete Leads
+- 📋 View and Manage All Leads
+- 🔄 Update Lead Status
+- 📝 Add Notes to Individual Leads
+- 📅 Follow-up Management
+- 🔒 Password Hashing with bcrypt
+- 🔑 JWT-Based Authentication
 
-   ```bat
-   copy .env.example .env
-   ```
+### 📌 Lead Management
 
-   PowerShell:
+Each lead can contain:
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+- Client Name
+- Company Name
+- Email Address
+- Phone Number
+- Service Interested In
+- Lead Source
+- Lead Status
+- Priority
+- Notes
+- Created Date
 
-5. Open `.env` and set:
-   - `MONGODB_URI`: your MongoDB connection string
-   - `JWT_SECRET`: a long random secret
-   - `ADMIN_EMAIL`: admin login email
-   - `ADMIN_PASSWORD`: initial admin password
-   - `ADMIN_NAME`: name shown in the app
+### 📈 Lead Status Tracking
 
-6. In MongoDB Atlas, create a database user, allow your development IP in Network Access, and copy the connection string. Replace the username and password placeholders in `MONGODB_URI`. Do not share or commit `.env`.
+The CRM supports the following lead statuses:
 
-7. Start the server:
+- New
+- Contacted
+- Qualified
+- Converted
+- Lost
 
-   ```bash
-   npm run dev
-   ```
+## 🛠️ Technologies Used
 
-   Or:
+### Frontend
+- HTML5
+- CSS3
+- Vanilla JavaScript
 
-   ```bash
-   npm start
-   ```
+### Backend
+- Node.js
+- Express.js
 
-8. Open `http://localhost:5000`.
+### Database
+- MongoDB Atlas
+- Mongoose
 
-## First login
+### Authentication & Security
+- bcrypt
+- JSON Web Tokens (JWT)
 
-Use the `ADMIN_EMAIL` and `ADMIN_PASSWORD` values you placed in `.env`. On first successful database startup, the app creates the initial admin account if it does not already exist.
+## ⚙️ Application Architecture
 
-Changing `ADMIN_PASSWORD` after the admin account has been created does not automatically change the stored password. For a production system, implement a password reset/change workflow.
-
-## Contact form API
-
-A public endpoint is available for a separate website contact form:
-
-`POST /api/contact`
-
-Example JSON:
-
-```json
-{
-  "name": "Alex Morgan",
-  "email": "alex@example.com",
-  "phone": "+91 9876543210",
-  "service": "Website development",
-  "message": "I would like to discuss a new website."
-}
+```text
+BlueDesk Mini CRM
+│
+├── Frontend
+│   ├── HTML
+│   ├── CSS
+│   └── JavaScript
+│
+├── Backend
+│   ├── Node.js
+│   ├── Express.js
+│   └── REST APIs
+│
+├── Database
+│   └── MongoDB Atlas
+│
+└── Authentication
+    ├── bcrypt
+    └── JWT
 ```
 
-This endpoint creates a lead with source `Website contact form`.
+## 💻 Installation & Setup
 
-## Main API routes
+### 1. Clone the Repository
 
-| Method | Route | Purpose |
-|---|---|---|
-| POST | `/api/auth/login` | Admin login |
-| GET | `/api/auth/me` | Verify current session |
-| GET | `/api/dashboard` | Dashboard stats |
-| GET | `/api/leads` | List/search/filter leads |
-| POST | `/api/leads` | Create lead |
-| PUT | `/api/leads/:id` | Update lead |
-| DELETE | `/api/leads/:id` | Delete lead |
-| POST | `/api/leads/:id/notes` | Add note |
-| POST | `/api/leads/:id/followups` | Add follow-up |
-| PATCH | `/api/leads/:id/followups/:followupId` | Complete/uncomplete follow-up |
-| POST | `/api/contact` | Public contact form submission |
+```bash
+git clone https://github.com/SRINITHITS06/FUTURE_FS_02.git
+```
 
-All `/api` routes are protected by JWT except `/api/auth/login` and `/api/contact`.
+### 2. Navigate to the Project
 
-## Before production
+```bash
+cd FUTURE_FS_02
+```
 
-This is a starter project intended for learning and demonstration. Before public production deployment, add rate limiting, stricter validation, secure cookie-based token storage or an equivalent hardened session strategy, CORS policy if the frontend is hosted separately, request logging, backups, monitoring, and a password reset flow. Restrict the public contact endpoint with spam protection and validation.
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create your `.env` file using `.env.example` and configure your MongoDB connection and authentication settings.
+
+### 5. Start the Application
+
+```bash
+npm run dev
+```
+
+### 6. Open in Browser
+
+```text
+http://localhost:5000
+```
+
+## 🎯 Business Problem & Solution
+
+**Problem:**
+
+Businesses often receive potential customer inquiries through websites and other communication channels. Managing these leads manually can result in disorganized customer information, missed follow-ups, and difficulty tracking sales progress.
+
+**Solution:**
+
+BlueDesk Mini CRM provides a centralized platform to:
+
+- Organize customer information.
+- Track potential clients.
+- Monitor lead conversion progress.
+- Maintain customer notes.
+- Manage follow-up activities.
+- Improve business workflow efficiency.
+
+## 🧠 Skills Gained
+
+- Full-Stack Web Development
+- CRUD Operations
+- REST API Development
+- Backend Integration
+- MongoDB Database Management
+- Authentication and Authorization
+- Password Security
+- Business Workflow Management
+- Problem Solving
+
+## 📌 Internship Details
+
+**Organization:** SRI FUTUREIN
+
+**Internship Project:** Task 2
+
+**Task Title:** Client Lead Management System (Mini CRM)
+
+**Deliverable:** A working CRM application with source code hosted on GitHub.
+
+## 👩‍💻 Developed By
+
+**Srinithi T S**
+
+B.Tech Information Technology  
+SRM Institute of Science and Technology
+
+GitHub: https://github.com/SRINITHITS06
+
+LinkedIn: https://www.linkedin.com/in/srinithi-ts-6841973a4
+
+---
+
+⭐ **BlueDesk Mini CRM - Simplifying Client Management Through Technology.**
