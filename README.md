@@ -4,7 +4,7 @@ A professional full-stack Client Lead Management System designed to manage, orga
 
 ## 🏠 About the Project
 
-BlueDesk Mini CRM is a web-based client lead management application developed as part of the **SRI FUTUREIN Internship - Task 2: Client Lead Management System (Mini CRM)**.
+BlueDesk Mini CRM is a web-based client lead management application developed as part of the **Future Interns Internship - Task 2: Client Lead Management System (Mini CRM)**.
 
 The application helps businesses manage potential customers, maintain client information, track lead progress, and organize follow-ups through a centralized admin interface.
 
@@ -165,7 +165,7 @@ BlueDesk Mini CRM provides a centralized platform to:
 
 ## 📌 Internship Details
 
-**Organization:** SRI FUTUREIN
+**Organization:** Future Interns
 
 **Internship Project:** Task 2
 
